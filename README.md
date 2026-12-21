@@ -6,7 +6,7 @@
 [![Discuter sur Forum Domotique](docs/badges/forum-domotique-badge-40.svg)](https://forumdomotique.com/forums/topic/133-projet-piscine-besoin-de-testeur/)
 [![Découvre ma vitrine](docs/badges/vitrine-badge-40.svg)](https://xav59213.github.io/forumdomotique/)
 
-📖 Guides, tests et toutes mes intégrations en français sur [ma vitrine](https://xav59213.github.io/forumdomotique/mes-integrations/)
+📖 Présentation complète en français sur [la page Piscinexa de ma vitrine](https://xav59213.github.io/forumdomotique/sujets/133-projet-piscine-besoin-de-testeur/messages.html) · [toutes mes intégrations](https://xav59213.github.io/forumdomotique/mes-integrations/)
 
 [![Buy Me A Coffee](https://img.buymeacoffee.com/button-api/?text=xav59213&emoji=&slug=xav59213&button_colour=5F7FFF&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/xav59213)
 
