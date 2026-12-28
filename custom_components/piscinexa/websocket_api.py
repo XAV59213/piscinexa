@@ -41,6 +41,15 @@ ENTITY_KEYS: dict[str, tuple[str, str]] = {
     "pool_type": ("sensor", "_pool_type"),
     "button_test": ("button", "_test"),
     "button_reset": ("button", "_reset"),
+    "number_ph_target": ("number", "_number_ph_target"),
+    "number_chlore_target": ("number", "_number_chlore_target"),
+    "number_ph_current": ("number", "_number_ph_current"),
+    "number_chlore_current": ("number", "_number_chlore_current"),
+    "number_temperature": ("number", "_number_temperature"),
+    "ph_problem": ("binary_sensor", "_ph_problem"),
+    "chlore_problem": ("binary_sensor", "_chlore_problem"),
+    "filtration_problem": ("binary_sensor", "_filtration_problem"),
+    "energy": ("sensor", "_energie"),
 }
 
 

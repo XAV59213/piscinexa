@@ -241,6 +241,10 @@
     "pool_type": {
       "name": "Pool Type",
       "unit_of_measurement": ""
+    },
+    "energie": {
+      "name": "Energy",
+      "unit_of_measurement": "kWh"
     }
   },
   "service": {
@@ -329,5 +333,17 @@
   "round_pool_installation": "Instructions for round pools: 1. Choose a flat location. 2. Install a sand base. 3. Assemble the structure according to the manual.",
   "unknown_installation_info": "Installation information unavailable.",
   "error_installation_info": "Error retrieving the installation information.",
-  "pool_type_attributes_error": "Error retrieving the pool type attributes for {name}: {error}"
+  "pool_type_attributes_error": "Error retrieving the pool type attributes for {name}: {error}",
+  "number": {
+    "ph_target": { "name": "Target pH" },
+    "chlore_target": { "name": "Target chlorine" },
+    "ph_current": { "name": "Measured pH" },
+    "chlore_current": { "name": "Measured chlorine" },
+    "temperature": { "name": "Measured temperature" }
+  },
+  "binary_sensor": {
+    "ph_problem": { "name": "pH problem" },
+    "chlore_problem": { "name": "Chlorine problem" },
+    "filtration_problem": { "name": "Filtration problem" }
+  }
 }

@@ -17,6 +17,8 @@ const I18N = {
     phTarget: "Target pH",
     chlorine: "Current chlorine",
     chlorineTarget: "Target chlorine",
+    adjustTargets: "Adjust targets",
+    saveTargets: "Save targets",
     phPlus: "pH+ to add",
     phMinus: "pH- to add",
     chlorineAdd: "Chlorine to add",
@@ -58,6 +60,8 @@ const I18N = {
     phTarget: "pH cible",
     chlorine: "Chlore actuel",
     chlorineTarget: "Chlore cible",
+    adjustTargets: "Ajuster les cibles",
+    saveTargets: "Enregistrer les cibles",
     phPlus: "pH+ à ajouter",
     phMinus: "pH- à ajouter",
     chlorineAdd: "Chlore à ajouter",
@@ -111,6 +115,11 @@ const SUFFIXES = {
   temperature_state: ["sensor", "_etat_temperature"],
   pool_type: ["sensor", "_pool_type"],
   power: ["sensor", "_conso_puissance"],
+  number_ph_target: ["number", "_number_ph_target"],
+  number_chlore_target: ["number", "_number_chlore_target"],
+  ph_problem: ["binary_sensor", "_ph_problem"],
+  chlore_problem: ["binary_sensor", "_chlore_problem"],
+  filtration_problem: ["binary_sensor", "_filtration_problem"],
 };
 
 function langOf(hass) {
@@ -245,7 +254,8 @@ const CARD_CSS = `
     background: var(--primary-color); color: var(--text-primary-color, #fff);
   }
   button.secondary { background: var(--secondary-background-color); color: var(--primary-text-color); }
-  .form { display: grid; grid-template-columns: 1fr 1fr 90px auto; gap: 6px; margin-top: 8px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr minmax(70px, 90px) auto; gap: 6px; margin-top: 8px; }
+  .form button { white-space: nowrap; }
   .form select, .form input {
     border: 1px solid var(--divider-color); border-radius: 8px; padding: 6px 8px;
     background: var(--card-background-color); color: var(--primary-text-color);
@@ -313,6 +323,20 @@ class PiscinexaCard extends HTMLElement {
     return pickPool(this._pools, this._config.entry_id);
   }
 
+  async _setNumber(entityId, value) {
+    if (!this._hass || !entityId) return;
+    this._busy = true;
+    this._error = "";
+    this._render();
+    try {
+      await this._hass.callService("number", "set_value", { entity_id: entityId, value });
+    } catch (err) {
+      this._error = (err && err.message) || t(this._hass, "error");
+    }
+    this._busy = false;
+    this._render();
+  }
+
   async _call(service, data) {
     if (!this._hass || this._busy) return;
     this._busy = true;
@@ -334,6 +358,21 @@ class PiscinexaCard extends HTMLElement {
     if (!pool) return;
     if (btn.dataset.action === "test") this._call("test_calcul", { name: pool.name });
     if (btn.dataset.action === "reset") this._call("reset_valeurs", { name: pool.name });
+    if (btn.dataset.action === "save-targets") {
+      const pool = this._pool();
+      if (!pool) return;
+      const phInput = this.shadowRoot.querySelector("[data-ph-target]");
+      const clInput = this.shadowRoot.querySelector("[data-cl-target]");
+      const ph = Number(phInput && phInput.value);
+      const cl = Number(clInput && clInput.value);
+      if (pool.entities.number_ph_target && Number.isFinite(ph)) {
+        this._setNumber(pool.entities.number_ph_target, ph);
+      }
+      if (pool.entities.number_chlore_target && Number.isFinite(cl)) {
+        this._setNumber(pool.entities.number_chlore_target, cl);
+      }
+      return;
+    }
     if (btn.dataset.action === "apply") {
       const type = this.shadowRoot.querySelector("[data-treat-type]");
       const form = this.shadowRoot.querySelector("[data-treat-form]");
@@ -404,6 +443,14 @@ class PiscinexaCard extends HTMLElement {
         ${this._tile(t(hass, "phTarget"), ents.ph_target)}
         ${this._tile(t(hass, "chlorine"), ents.chlorine)}
         ${this._tile(t(hass, "chlorineTarget"), ents.chlorine_target)}
+      </div>
+      <div class="section">
+        <h3>${esc(t(hass, "adjustTargets"))}</h3>
+        <div class="form">
+          <input data-ph-target type="number" min="6" max="8.5" step="0.1" value="${esc(display(hass, ents.number_ph_target || ents.ph_target).raw || "7.4")}" aria-label="${esc(t(hass, "phTarget"))}">
+          <input data-cl-target type="number" min="0" max="10" step="0.1" value="${esc(display(hass, ents.number_chlore_target || ents.chlorine_target).raw || "2.0")}" aria-label="${esc(t(hass, "chlorineTarget"))}">
+          <button type="button" data-action="save-targets">${esc(t(hass, "saveTargets"))}</button>
+        </div>
       </div>
       <div class="section">
         <h3>${esc(t(hass, "alerts"))}</h3>

@@ -84,7 +84,8 @@ class JSModuleRegistration:
         except Exception:  # noqa: BLE001
             _LOGGER.debug("Vue HTTP de la carte déjà enregistrée")
 
-        add_extra_js_url(self.hass, f"{STATIC_CARD_PATH}?v={VERSION}")
+        if "frontend_extra_module_url" in self.hass.data:
+            add_extra_js_url(self.hass, f"{STATIC_CARD_PATH}?v={VERSION}")
 
         if self.hass.is_running:
             await self._async_register_lovelace_resources()
@@ -108,6 +109,10 @@ class JSModuleRegistration:
     async def _async_register_lovelace_resources(self) -> None:
         resources = _resources(_lovelace_data(self.hass))
         if resources is None:
+            # En tests (ou sans Lovelace) on n'insiste pas : pas de timer résiduel.
+            if _lovelace_data(self.hass) is None:
+                _LOGGER.debug("Lovelace absent, enregistrement de la carte reporté")
+                return
             self._schedule_retry("ressources Lovelace indisponibles")
             return
 

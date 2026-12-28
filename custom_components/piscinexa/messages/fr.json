@@ -241,6 +241,10 @@
     "pool_type": {
       "name": "Type de piscine",
       "unit_of_measurement": ""
+    },
+    "energie": {
+      "name": "Énergie",
+      "unit_of_measurement": "kWh"
     }
   },
   "service": {
@@ -329,5 +333,17 @@
   "pool_type_attributes_error": "Erreur lors de la récupération des attributs du type de piscine pour {name} : {error}",
   "volume_unavailable_message": "Volume d'eau indisponible",
   "no_action": "Aucune action enregistrée",
-  "test_calcul_called": "Action test_calcul appelée pour la piscine {name}"
+  "test_calcul_called": "Action test_calcul appelée pour la piscine {name}",
+  "number": {
+    "ph_target": { "name": "pH cible" },
+    "chlore_target": { "name": "Chlore cible" },
+    "ph_current": { "name": "pH mesuré" },
+    "chlore_current": { "name": "Chlore mesuré" },
+    "temperature": { "name": "Température mesurée" }
+  },
+  "binary_sensor": {
+    "ph_problem": { "name": "Problème pH" },
+    "chlore_problem": { "name": "Problème chlore" },
+    "filtration_problem": { "name": "Problème filtration" }
+  }
 }

@@ -1,3 +1,25 @@
+### [1.2.0] - 2026-12-28
+
+#### Added
+- **Cibles ajustables** : entités `number` pour le pH cible et le chlore cible (`number.<nom>_ph_target_reglage`, `number.<nom>_chlore_target_reglage`), persistées dans les options de l’entrée. Les capteurs historiques `sensor.<nom>_ph_target` et `sensor.<nom>_chlore_target` restent disponibles et suivent ces réglages. Les calculs de dose se mettent à jour dès qu’une cible change. Le panneau latéral et la carte `custom:piscinexa-card` permettent de modifier les cibles.
+- **Mesures manuelles** : `number` pour le pH, le chlore et la température lorsque aucun capteur externe n’est configuré.
+- **Persistance** : pH, chlore, température, cibles, temps de filtration du jour et énergie sont enregistrés (`Store` + `RestoreEntity`) et restaurés après un redémarrage de Home Assistant.
+- **Alertes** : `binary_sensor` de type `problem` pour pH hors 7,2–7,6, chlore hors 1,0–3,0 mg/L, et filtration quotidienne incomplète à partir de 20 h (si un capteur de puissance est configuré). Blueprint `blueprints/automation/piscinexa/alerte_probleme_piscine.yaml` : notification unique après un délai, sans spam.
+- **Énergie** : capteur `sensor.<nom>_energie` (kWh, `total_increasing`) dérivé de la puissance, utilisable dans le tableau Énergie.
+- Classes, unités et `entity_category` : température, puissance, durée, volume, énergie. Les `unique_id` existants sont inchangés.
+- `icons.json` (icônes d’entités et d’actions) et images de marque `brand/icon.png` / `brand/logo.png`.
+- `diagnostics.py` pour le diagnostic de l’entrée de configuration.
+- Suite pytest (`pytest-homeassistant-custom-component`) et workflow GitHub Actions `tests.yaml`.
+
+#### Changed
+- Version **1.2.0** : `manifest.json`, README et CHANGELOG alignés.
+- `sensor.py` : classe de base commune (`DeviceInfo` unique), lectures via le runtime. `has_entity_name` n’est pas activé afin de conserver les `entity_id` historiques.
+- Temps de filtration effectué : compteur **quotidien** (remise à zéro à minuit), au lieu d’un cumul sans fin.
+
+#### Notes
+- Les `input_number` / `input_select` factices historiques restent créés pour les tableaux de bord YAML, mais ne survivent plus seuls à un redémarrage : les `number` Piscinexa sont la source persistante.
+- Sur Home Assistant antérieur à 2026.3, le dossier `brand/` est ignoré ; l’intégration fonctionne comme avant.
+
 ### [1.1.0] - 2026-12-28
 
 #### Added

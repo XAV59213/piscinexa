@@ -18,7 +18,9 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv, entity_registry as er
 from homeassistant.helpers.entity_component import async_update_entity
 
+from .calculations import apply_treatment_value
 from .const import DOMAIN
+from .runtime import get_runtime
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -114,6 +116,10 @@ def _set_input(hass: HomeAssistant, entry: ConfigEntry, key: str, value: float, 
         attributes["friendly_name"] = f"{str(entry.data.get('name')).capitalize()} {spec['label']}"
     hass.states.async_set(entity_id, round(value, 1), attributes)
     hass.data[DOMAIN][entry.entry_id][key] = round(value, 1)
+    runtime = get_runtime(hass, entry)
+    runtime.data[key] = round(value, 1)
+    hass.async_create_task(runtime.async_save())
+    runtime.async_notify()
     return True
 
 
@@ -124,7 +130,11 @@ def _current_value(hass: HomeAssistant, entry: ConfigEntry, key: str) -> float:
             return float(state.state)
         except (TypeError, ValueError):
             pass
+    runtime = get_runtime(hass, entry)
     try:
+        stored = runtime.get(key)
+        if stored is not None:
+            return float(stored)
         return float(entry.data.get(key, DEFAULTS[key]))
     except (TypeError, ValueError):
         return DEFAULTS[key]
@@ -168,11 +178,17 @@ async def _async_reset_valeurs(hass: HomeAssistant, call: ServiceCall) -> None:
             value = DEFAULTS[key]
         _set_input(hass, entry, key, value, create=False)
         hass.data[DOMAIN][entry.entry_id][key] = value
+        runtime = get_runtime(hass, entry)
+        runtime.data[key] = value
     try:
         temperature = float(entry.data.get("temperature", DEFAULTS["temperature"]))
     except (TypeError, ValueError):
         temperature = DEFAULTS["temperature"]
     hass.data[DOMAIN][entry.entry_id]["temperature"] = temperature
+    runtime = get_runtime(hass, entry)
+    runtime.data["temperature"] = temperature
+    await runtime.async_save()
+    runtime.async_notify()
     _LOGGER.info("Piscinexa : valeurs de la piscine %s réinitialisées", entry.data.get("name"))
     await _async_refresh(hass, entry)
 
@@ -191,15 +207,13 @@ async def _async_apply_treatment(hass: HomeAssistant, call: ServiceCall) -> None
         )
     volume = _pool_volume(hass, entry)
     current = _current_value(hass, entry, key)
-    liquid = treatment_form.casefold() == "liquide"
-    # Formules historiques de Piscinexa (version 1.0.x)
-    if key == "ph_current":
-        change = quantity / (volume * (10 if liquid else 100))
-        new_value = current + change if treatment_type == "pH+" else current - change
-        new_value = min(max(new_value, 0.0), 14.0)
-    else:
-        divisor = 0.5 if treatment_form.casefold() == "pastille lente" else 10
-        new_value = max(current + quantity / (volume * divisor), 0.0)
+    new_value = apply_treatment_value(
+        current=current,
+        volume=volume,
+        treatment_type=treatment_type,
+        treatment_form=treatment_form,
+        quantity=quantity,
+    )
     _set_input(hass, entry, key, new_value, create=True)
     _LOGGER.info(
         "Piscinexa : traitement %s (%s, %s) appliqué à %s : %s %s → %s",

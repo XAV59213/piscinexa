@@ -3,8 +3,8 @@ from homeassistant.components.button import ButtonEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.entity import DeviceInfo
-from .const import DOMAIN, VERSION
+from .const import DOMAIN
+from .entity import piscinexa_device_info
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -31,13 +31,9 @@ class PiscinexaButton(ButtonEntity):
         self._name = name
         self._action = action
         self._attr_unique_id = f"{entry.entry_id}_{action}"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"piscinexa_{name}")},
-            name=name.capitalize(),
-            manufacturer="Piscinexa",
-            model="Piscine",
-            sw_version=VERSION,
-        )
+        self._attr_device_info = piscinexa_device_info(name)
+        self._attr_has_entity_name = False
+        self._attr_translation_key = f"piscinexa_{action}"
         self._attr_icon = "mdi:cog"
         # Nom par défaut en français, sera remplacé par la traduction
         self._attr_name = "Tester" if action == "test" else "Réinitialiser"
