@@ -3,7 +3,19 @@
 DOMAIN = "piscinexa"
 
 # Version de l'intégration
-VERSION = "1.0.13"
+VERSION = "1.1.0"
+
+# Frontend : cartes Lovelace et panneau latéral
+# Distinct du chemin du panneau (/piscinexa) : un chemin statique identique
+# ferait répondre 403 au rechargement de la page du panneau.
+URL_BASE = "/piscinexa_static"
+CARD_FILENAME = "piscinexa-card.js"
+STATIC_CARD_PATH = f"{URL_BASE}/{CARD_FILENAME}"
+PANEL_FILENAME = "piscinexa-panel.js"
+PANEL_URL_PATH = "piscinexa"
+PANEL_COMPONENT_NAME = "piscinexa-panel"
+PANEL_ICON = "mdi:pool"
+PANEL_TITLE = "Piscinexa"
 
 # Types de piscine
 POOL_TYPE_SQUARE = "square"

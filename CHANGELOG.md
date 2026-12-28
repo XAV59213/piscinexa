@@ -1,3 +1,14 @@
+### [1.1.0] - 2026-12-28
+
+#### Added
+- **Panneau latéral Piscinexa** : entrée dans le menu de gauche (titre « Piscinexa », icône `mdi:pool`), enregistrée au chargement d’une entrée et retirée au déchargement de la dernière. Vue d’ensemble : température, volume, pH et chlore (actuel / cible), doses pH+/pH-/chlore, filtration, type de piscine, alertes d’état, actions `piscinexa.test_calcul`, `piscinexa.reset_valeurs` et `piscinexa.apply_treatment`. Sélecteur si plusieurs piscines.
+- **Carte Lovelace** `custom:piscinexa-card`, servie et enregistrée automatiquement comme ressource frontend (aucune ressource à déclarer). Éditeur visuel : titre, choix de la piscine, boutons d’action. Présente dans le sélecteur de cartes.
+- Découverte des entités via le registre (`unique_id` / commande WebSocket `piscinexa/pools`), sans `entity_id` personnel.
+- Libellés français et anglais selon la langue de Home Assistant.
+
+#### Changed
+- Version **1.1.0** (fonctionnalité frontend, pas un correctif 1.0.x) : `manifest.json`, README et CHANGELOG alignés.
+
 ### [1.0.22] - 2026-11-20
 
 #### Changed

@@ -5,10 +5,15 @@
     "@XAV59213"
   ],
   "config_flow": true,
-  "dependencies": [],
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/XAV59213/piscinexa",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/XAV59213/piscinexa/issues",
   "requirements": [],
-  "version": "1.0.22"
+  "version": "1.1.0"
 }
