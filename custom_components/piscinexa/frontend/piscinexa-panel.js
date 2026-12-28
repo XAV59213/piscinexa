@@ -17,6 +17,8 @@
       phTarget: "Target pH",
       chlorine: "Current chlorine",
       chlorineTarget: "Target chlorine",
+      adjustTargets: "Adjust targets",
+      saveTargets: "Save targets",
       phPlus: "pH+ to add",
       phMinus: "pH- to add",
       chlorineAdd: "Chlorine to add",
@@ -57,6 +59,8 @@
       phTarget: "pH cible",
       chlorine: "Chlore actuel",
       chlorineTarget: "Chlore cible",
+      adjustTargets: "Ajuster les cibles",
+      saveTargets: "Enregistrer les cibles",
       phPlus: "pH+ à ajouter",
       phMinus: "pH- à ajouter",
       chlorineAdd: "Chlore à ajouter",
@@ -107,7 +111,16 @@
     temperature_state: ["sensor", "_etat_temperature"],
     pool_type: ["sensor", "_pool_type"],
     power: ["sensor", "_conso_puissance"],
+    number_ph_target: ["number", "_number_ph_target"],
+    number_chlore_target: ["number", "_number_chlore_target"],
+    ph_problem: ["binary_sensor", "_ph_problem"],
+    chlore_problem: ["binary_sensor", "_chlore_problem"],
+    filtration_problem: ["binary_sensor", "_filtration_problem"],
   };
+
+  function entsNeed(pool, key) {
+    return Boolean(pool && pool.entities && pool.entities[key]);
+  }
 
   function langOf(hass) {
     const raw = (hass && (hass.language || (hass.locale && hass.locale.language))) || "en";
@@ -322,6 +335,20 @@
       }
     }
 
+    async _setNumber(entityId, value) {
+      if (!this._hass || !entityId) return;
+      this._busy = true;
+      this._error = "";
+      this._render();
+      try {
+        await this._hass.callService("number", "set_value", { entity_id: entityId, value });
+      } catch (err) {
+        this._error = (err && err.message) || t(this._hass, "error");
+      }
+      this._busy = false;
+      this._render();
+    }
+
     async _call(service, data) {
       if (!this._hass || this._busy) return;
       this._busy = true;
@@ -347,6 +374,19 @@
       if (!pool) return;
       if (btn.dataset.action === "test") this._call("test_calcul", { name: pool.name });
       if (btn.dataset.action === "reset") this._call("reset_valeurs", { name: pool.name });
+      if (btn.dataset.action === "save-targets") {
+        const phInput = this._root.querySelector("[data-ph-target]");
+        const clInput = this._root.querySelector("[data-cl-target]");
+        const ph = Number(phInput && phInput.value);
+        const cl = Number(clInput && clInput.value);
+        if (entsNeed(pool, "number_ph_target") && Number.isFinite(ph)) {
+          this._setNumber(pool.entities.number_ph_target, ph);
+        }
+        if (entsNeed(pool, "number_chlore_target") && Number.isFinite(cl)) {
+          this._setNumber(pool.entities.number_chlore_target, cl);
+        }
+        return;
+      }
       if (btn.dataset.action === "apply") {
         const type = this._root.querySelector("[data-treat-type]");
         const form = this._root.querySelector("[data-treat-form]");
@@ -420,6 +460,14 @@
             ${this._tile(t(hass, "phTarget"), ents.ph_target, "mdi:target")}
             ${this._tile(t(hass, "chlorine"), ents.chlorine, "mdi:water-check")}
             ${this._tile(t(hass, "chlorineTarget"), ents.chlorine_target, "mdi:target")}
+          </div>
+          <div class="card">
+            <h2>${esc(t(hass, "adjustTargets"))}</h2>
+            <div class="form">
+              <input data-ph-target type="number" min="6" max="8.5" step="0.1" value="${esc(display(hass, ents.number_ph_target || ents.ph_target).raw || "7.4")}" aria-label="${esc(t(hass, "phTarget"))}">
+              <input data-cl-target type="number" min="0" max="10" step="0.1" value="${esc(display(hass, ents.number_chlore_target || ents.chlorine_target).raw || "2.0")}" aria-label="${esc(t(hass, "chlorineTarget"))}">
+              <button type="button" class="act" data-action="save-targets">${esc(t(hass, "saveTargets"))}</button>
+            </div>
           </div>
           <div class="two">
             <div class="card">

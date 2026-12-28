@@ -1,0 +1,49 @@
+{
+  "entity": {
+    "sensor": {
+      "volume_eau": { "default": "mdi:pool" },
+      "tempsfiltration_recommande": { "default": "mdi:clock" },
+      "tempsfiltration_effectue": { "default": "mdi:clock-check" },
+      "temperature": { "default": "mdi:thermometer" },
+      "etat_temperature": { "default": "mdi:thermometer" },
+      "ph": { "default": "mdi:water" },
+      "ph_plus_ajouter": { "default": "mdi:bottle-tonic-plus" },
+      "ph_minus_ajouter": { "default": "mdi:water-minus" },
+      "ph_target": { "default": "mdi:target" },
+      "chlore": { "default": "mdi:water-check" },
+      "chlore_target": { "default": "mdi:target" },
+      "chloreaajouter": { "default": "mdi:bottle-tonic-plus" },
+      "chloredifference": { "default": "mdi:delta" },
+      "consopuissance": { "default": "mdi:flash" },
+      "energie": { "default": "mdi:lightning-bolt" },
+      "pool_state": { "default": "mdi:pool" },
+      "phdifference": { "default": "mdi:delta" },
+      "ph_treatment": { "default": "mdi:water-pump" },
+      "chlore_treatment": { "default": "mdi:water-check" },
+      "etat_chlore": { "default": "mdi:water-check" },
+      "etat_ph": { "default": "mdi:water" },
+      "pool_type": { "default": "mdi:shape-outline" }
+    },
+    "number": {
+      "ph_target": { "default": "mdi:target" },
+      "chlore_target": { "default": "mdi:target" },
+      "ph_current": { "default": "mdi:water" },
+      "chlore_current": { "default": "mdi:water-check" },
+      "temperature": { "default": "mdi:thermometer" }
+    },
+    "binary_sensor": {
+      "ph_problem": { "default": "mdi:water-alert" },
+      "chlore_problem": { "default": "mdi:water-alert" },
+      "filtration_problem": { "default": "mdi:pump-off" }
+    },
+    "button": {
+      "piscinexa_test": { "default": "mdi:cog" },
+      "piscinexa_reset": { "default": "mdi:restore" }
+    }
+  },
+  "services": {
+    "test_calcul": { "service": "mdi:calculator" },
+    "reset_valeurs": { "service": "mdi:restore" },
+    "apply_treatment": { "service": "mdi:bottle-tonic-plus" }
+  }
+}

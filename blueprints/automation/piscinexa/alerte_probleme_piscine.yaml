@@ -1,0 +1,55 @@
+blueprint:
+  name: Alerte problème piscine - Piscinexa
+  description: >
+    Notifie une seule fois lorsqu'un capteur de problème Piscinexa (pH, chlore
+    ou filtration) reste actif pendant la durée choisie. Évite le spam : le
+    déclenchement n'a lieu qu'au passage à « on », après le délai, et le mode
+    single ignore les répétitions tant que l'alerte n'est pas retombée.
+  domain: automation
+  input:
+    probleme_entity:
+      name: Capteur de problème
+      description: binary_sensor Piscinexa (problème pH, chlore ou filtration)
+      selector:
+        entity:
+          domain: binary_sensor
+          device_class: problem
+    delai:
+      name: Délai avant notification
+      description: Durée pendant laquelle le problème doit rester actif
+      default:
+        minutes: 15
+      selector:
+        duration:
+    notify_service:
+      name: Action de notification
+      description: Service notify à appeler (ex. notify.notify ou notify.mobile_app_xxx)
+      default: notify.notify
+      selector:
+        text:
+    titre:
+      name: Titre
+      default: Piscinexa
+      selector:
+        text:
+    message:
+      name: Message
+      default: Un problème a été détecté sur la piscine. Vérifiez le pH, le chlore et la filtration.
+      selector:
+        text:
+
+trigger:
+  - platform: state
+    entity_id: !input probleme_entity
+    to: "on"
+    for: !input delai
+
+condition: []
+
+action:
+  - service: !input notify_service
+    data:
+      title: !input titre
+      message: !input message
+
+mode: single

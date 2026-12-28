@@ -17,7 +17,7 @@
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=piscinexa)
 
 
-# Intégration Piscinexa pour Home Assistant (version 1.1.0) 💧
+# Intégration Piscinexa pour Home Assistant (version 1.2.0) 💧
 Ce composant personnalisé Home Assistant vous permet de gérer la qualité de l’eau de votre piscine (pH, chlore, température, volume) ainsi que la filtration, les recommandations de traitement, et d'ajouter des automatisations personnalisées.
 ## Langues supportées 🌍
 L'intégration Piscinexa prend en charge plusieurs langues : français et anglais. Les chaînes visibles dans l'interface utilisateur sont traduites en fonction de la langue configurée dans Home Assistant.
@@ -33,10 +33,29 @@ Shortcut:
 - Copiez le dossier custom_components/piscinexa dans le répertoire config/custom_components/ de votre Home Assistant.- Redémarrez Home Assistant.- Allez dans **Paramètres → Appareils & services → Ajouter une intégration**.- Recherchez **Piscinexa**, suivez les étapes de configuration.- Configurez les dimensions, le pH/chlore actuels et cibles.
 ## Fonctionnalités 🧪
 - Calcul du volume d’eau- Temps de filtration recommandé- Quantité de pH et chlore à ajouter- Capteur de log intégré (sensor.piscinexa_log)- Entrées numériques ajustables via l’UI- Services personnalisés :  - piscinexa.test_calcul  - piscinexa.reset_valeurs- Boutons intégrés à l’interface- Tableau de bord YAML prêt à l’emploi- Panneau latéral **Piscinexa** et carte Lovelace `custom:piscinexa-card`, enregistrés automatiquement
+- Cibles pH et chlore réglables (`number`), persistées, prises en compte dans les calculs
+- Valeurs saisies (pH, chlore, température, filtration du jour) conservées après un redémarrage
+- Alertes `binary_sensor` (pH, chlore, filtration) et blueprint de notification
 ## Panneau latéral 🏊
-Dès qu’une piscine Piscinexa est chargée, une entrée **Piscinexa** (icône piscine) apparaît dans le menu de gauche de Home Assistant. Elle ouvre le tableau de bord : température, volume, pH et chlore (valeurs actuelles et cibles), conseils de dosage pH+/pH-/chlore, filtration, type de piscine, alertes d’état, et les actions `test_calcul`, `reset_valeurs` et `apply_treatment`. S’il y a plusieurs piscines, un sélecteur permet de passer de l’une à l’autre. Le panneau disparaît quand la dernière entrée Piscinexa est déchargée. Aucune ressource JavaScript n’est à ajouter à la main.
+Dès qu’une piscine Piscinexa est chargée, une entrée **Piscinexa** (icône piscine) apparaît dans le menu de gauche de Home Assistant. Elle ouvre le tableau de bord : température, volume, pH et chlore (valeurs actuelles et cibles), conseils de dosage pH+/pH-/chlore, filtration, type de piscine, alertes d’état, et les actions `test_calcul`, `reset_valeurs` et `apply_treatment`. Les cibles de pH et de chlore se règlent directement dans le panneau. S’il y a plusieurs piscines, un sélecteur permet de passer de l’une à l’autre. Le panneau disparaît quand la dernière entrée Piscinexa est déchargée. Aucune ressource JavaScript n’est à ajouter à la main.
 ## Carte Lovelace 🃏
-La carte `custom:piscinexa-card` est servie et enregistrée par l’intégration (ressource module `/piscinexa_static/piscinexa-card.js`). Elle apparaît dans le sélecteur de cartes. L’éditeur visuel permet de choisir le titre, la piscine (entrée de configuration) et d’afficher ou masquer les boutons d’action. Les entités sont découvertes via le registre, sans `entity_id` personnel.
+La carte `custom:piscinexa-card` est servie et enregistrée par l’intégration (ressource module `/piscinexa_static/piscinexa-card.js`). Elle apparaît dans le sélecteur de cartes. L’éditeur visuel permet de choisir le titre, la piscine (entrée de configuration) et d’afficher ou masquer les boutons d’action. Les cibles pH et chlore sont modifiables sur la carte. Les entités sont découvertes via le registre, sans `entity_id` personnel.
+## Cibles et mesures 🎯
+Les cibles se règlent via :
+- `number.<nom>_ph_target_reglage` et `number.<nom>_chlore_target_reglage`
+- le flux d’options de l’intégration
+- le panneau latéral ou la carte Lovelace
+
+Les capteurs `sensor.<nom>_ph_target` et `sensor.<nom>_chlore_target` restent en place (mêmes `unique_id` / `entity_id`) et affichent la cible courante. En saisie manuelle, `number.<nom>_ph_mesure`, `number.<nom>_chlore_mesure` et `number.<nom>_temperature_mesure` permettent de saisir les mesures. Ces valeurs sont restaurées après un redémarrage.
+## Alertes 🔔
+Trois capteurs binaires `problem` sont créés pour chaque piscine :
+- `binary_sensor.<nom>_probleme_ph` : pH hors 7,2–7,6
+- `binary_sensor.<nom>_probleme_chlore` : chlore hors 1,0–3,0 mg/L
+- `binary_sensor.<nom>_probleme_filtration` : à partir de 20 h, si un capteur de puissance est configuré et que la filtration du jour n’atteint pas le temps recommandé
+
+Ces entités n'envoient pas de notification toutes seules. Pour être prévenu **une seule fois**, importez le blueprint [`blueprints/automation/piscinexa/alerte_probleme_piscine.yaml`](blueprints/automation/piscinexa/alerte_probleme_piscine.yaml) : il attend 15 minutes (réglable) que le problème reste actif, puis envoie une notification, en mode `single` pour éviter le spam. L’ancien blueprint `alerte_qualite_eau.yaml` reste disponible.
+## Énergie ⚡
+Si un capteur de puissance est configuré, `sensor.<nom>_consopuissance` expose la puissance (W) et `sensor.<nom>_energie` l’énergie cumulée (kWh), utilisable dans le tableau de bord Énergie.
 
 Exemple YAML :
 

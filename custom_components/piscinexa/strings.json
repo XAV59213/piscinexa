@@ -236,5 +236,111 @@
     "value_measured_by_sensor": {
       "message": "This value is measured by the sensor {sensor}: the treatment is not simulated."
     }
+  },
+  "entity": {
+    "sensor": {
+      "volume_eau": {
+        "name": "Water volume"
+      },
+      "tempsfiltration_recommande": {
+        "name": "Recommended filtration time"
+      },
+      "tempsfiltration_effectue": {
+        "name": "Filtration time done"
+      },
+      "temperature": {
+        "name": "Water temperature"
+      },
+      "etat_temperature": {
+        "name": "Temperature status"
+      },
+      "ph": {
+        "name": "Current pH"
+      },
+      "ph_plus_ajouter": {
+        "name": "pH+ to add"
+      },
+      "ph_minus_ajouter": {
+        "name": "pH- to add"
+      },
+      "ph_target": {
+        "name": "Target pH"
+      },
+      "chlore": {
+        "name": "Current chlorine"
+      },
+      "chlore_target": {
+        "name": "Target chlorine"
+      },
+      "chloreaajouter": {
+        "name": "Chlorine to add"
+      },
+      "chloredifference": {
+        "name": "Chlorine difference"
+      },
+      "consopuissance": {
+        "name": "Pump power"
+      },
+      "energie": {
+        "name": "Energy"
+      },
+      "pool_state": {
+        "name": "Pool state"
+      },
+      "phdifference": {
+        "name": "pH difference"
+      },
+      "ph_treatment": {
+        "name": "pH treatment"
+      },
+      "chlore_treatment": {
+        "name": "Chlorine treatment"
+      },
+      "etat_chlore": {
+        "name": "Chlorine status"
+      },
+      "etat_ph": {
+        "name": "pH status"
+      },
+      "pool_type": {
+        "name": "Pool type"
+      }
+    },
+    "number": {
+      "ph_target": {
+        "name": "Target pH"
+      },
+      "chlore_target": {
+        "name": "Target chlorine"
+      },
+      "ph_current": {
+        "name": "Measured pH"
+      },
+      "chlore_current": {
+        "name": "Measured chlorine"
+      },
+      "temperature": {
+        "name": "Measured temperature"
+      }
+    },
+    "binary_sensor": {
+      "ph_problem": {
+        "name": "pH problem"
+      },
+      "chlore_problem": {
+        "name": "Chlorine problem"
+      },
+      "filtration_problem": {
+        "name": "Filtration problem"
+      }
+    },
+    "button": {
+      "piscinexa_test": {
+        "name": "Test"
+      },
+      "piscinexa_reset": {
+        "name": "Reset"
+      }
+    }
   }
 }
