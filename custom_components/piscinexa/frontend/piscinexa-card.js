@@ -13,9 +13,9 @@ const I18N = {
     noPool: "No Piscinexa pool yet.",
     temperature: "Water temperature",
     volume: "Volume",
-    ph: "pH",
+    ph: "Current pH",
     phTarget: "Target pH",
-    chlorine: "Chlorine",
+    chlorine: "Current chlorine",
     chlorineTarget: "Target chlorine",
     phPlus: "pH+ to add",
     phMinus: "pH- to add",
@@ -54,9 +54,9 @@ const I18N = {
     noPool: "Aucune piscine Piscinexa.",
     temperature: "Température de l'eau",
     volume: "Volume",
-    ph: "pH",
+    ph: "pH actuel",
     phTarget: "pH cible",
-    chlorine: "Chlore",
+    chlorine: "Chlore actuel",
     chlorineTarget: "Chlore cible",
     phPlus: "pH+ à ajouter",
     phMinus: "pH- à ajouter",
@@ -195,11 +195,29 @@ function pickPool(pools, entryId) {
   return pools[0];
 }
 
-function isAlert(text) {
-  const value = String(text || "").toLowerCase();
-  if (!value) return false;
-  const ok = ["baignade autorisée", "swimming allowed", "ok", "idéal", "ideal"];
-  return !ok.some((token) => value.includes(token));
+function num(hass, entityId) {
+  const raw = display(hass, entityId).raw;
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : null;
+}
+
+function overviewStatus(hass, ents) {
+  const issues = [];
+  const temp = num(hass, ents.temperature);
+  const ph = num(hass, ents.ph);
+  const chlorine = num(hass, ents.chlorine);
+  const fr = langOf(hass) === "fr";
+  if (temp === null) issues.push(fr ? "Température indisponible" : "Temperature unavailable");
+  else if (temp < 22) issues.push(fr ? "Température trop froide" : "Water too cold");
+  else if (temp > 28) issues.push(fr ? "Température trop chaude" : "Water too hot");
+  if (chlorine === null) issues.push(fr ? "Chlore indisponible" : "Chlorine unavailable");
+  else if (chlorine < 1) issues.push(fr ? "Chlore trop bas" : "Chlorine too low");
+  else if (chlorine > 3) issues.push(fr ? "Chlore trop élevé" : "Chlorine too high");
+  if (ph === null) issues.push(fr ? "pH indisponible" : "pH unavailable");
+  else if (ph < 7.2) issues.push(fr ? "pH trop bas" : "pH too low");
+  else if (ph > 7.6) issues.push(fr ? "pH trop élevé" : "pH too high");
+  if (!issues.length) return { text: fr ? "Baignade autorisée" : "Swimming allowed", alert: false };
+  return { text: issues.join(", "), alert: true };
 }
 
 const CARD_CSS = `
@@ -363,8 +381,8 @@ class PiscinexaCard extends HTMLElement {
       return;
     }
     const ents = pool.entities || {};
-    const status = display(hass, ents.pool_state);
-    const alert = isAlert(status.raw);
+    const status = overviewStatus(hass, ents);
+    const alert = status.alert;
     const showActions = this._config.show_actions !== false;
     const renderKey = JSON.stringify([
       title, pool.entry_id, langOf(hass), this._error, this._busy, showActions,
@@ -397,6 +415,7 @@ class PiscinexaCard extends HTMLElement {
         ${this._row(t(hass, "filtration"), ents.filtration_recommended)}
         ${this._row(t(hass, "filtrationDone"), ents.filtration_done)}
         ${this._row(t(hass, "poolType"), ents.pool_type)}
+        ${this._row(t(hass, "status"), ents.pool_state)}
         ${this._row(t(hass, "phState"), ents.ph_state)}
         ${this._row(t(hass, "chlorineState"), ents.chlorine_state)}
         ${this._row(t(hass, "tempState"), ents.temperature_state)}

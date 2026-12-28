@@ -150,18 +150,16 @@ class JSModuleRegistration:
     async def _async_sync_modules(
         self, resources: Any, items: Iterable[Mapping[str, object]]
     ) -> None:
-        wanted = {STATIC_CARD_PATH}
+        wanted = {STATIC_CARD_PATH, "/piscinexa/piscinexa-card.js"}
         versioned_static = f"{STATIC_CARD_PATH}?v={VERSION}"
         matching = [item for item in items if _path_only(item.get("url", "")) in wanted]
 
         if matching:
             for resource in matching:
-                path = _path_only(resource.get("url", ""))
-                versioned = f"{path}?v={VERSION}"
-                if resource.get("url") != versioned:
+                if resource.get("url") != versioned_static:
                     await resources.async_update_item(
                         resource["id"],
-                        {"res_type": "module", "url": versioned},
+                        {"res_type": "module", "url": versioned_static},
                     )
             return
 

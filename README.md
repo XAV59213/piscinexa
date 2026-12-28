@@ -36,7 +36,7 @@ Shortcut:
 ## Panneau latéral 🏊
 Dès qu’une piscine Piscinexa est chargée, une entrée **Piscinexa** (icône piscine) apparaît dans le menu de gauche de Home Assistant. Elle ouvre le tableau de bord : température, volume, pH et chlore (valeurs actuelles et cibles), conseils de dosage pH+/pH-/chlore, filtration, type de piscine, alertes d’état, et les actions `test_calcul`, `reset_valeurs` et `apply_treatment`. S’il y a plusieurs piscines, un sélecteur permet de passer de l’une à l’autre. Le panneau disparaît quand la dernière entrée Piscinexa est déchargée. Aucune ressource JavaScript n’est à ajouter à la main.
 ## Carte Lovelace 🃏
-La carte `custom:piscinexa-card` est servie et enregistrée par l’intégration (ressource module `/piscinexa/piscinexa-card.js`). Elle apparaît dans le sélecteur de cartes. L’éditeur visuel permet de choisir le titre, la piscine (entrée de configuration) et d’afficher ou masquer les boutons d’action. Les entités sont découvertes via le registre, sans `entity_id` personnel.
+La carte `custom:piscinexa-card` est servie et enregistrée par l’intégration (ressource module `/piscinexa_static/piscinexa-card.js`). Elle apparaît dans le sélecteur de cartes. L’éditeur visuel permet de choisir le titre, la piscine (entrée de configuration) et d’afficher ou masquer les boutons d’action. Les entités sont découvertes via le registre, sans `entity_id` personnel.
 
 Exemple YAML :
 

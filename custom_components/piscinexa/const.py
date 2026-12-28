@@ -6,7 +6,9 @@ DOMAIN = "piscinexa"
 VERSION = "1.1.0"
 
 # Frontend : cartes Lovelace et panneau latéral
-URL_BASE = "/piscinexa"
+# Distinct du chemin du panneau (/piscinexa) : un chemin statique identique
+# ferait répondre 403 au rechargement de la page du panneau.
+URL_BASE = "/piscinexa_static"
 CARD_FILENAME = "piscinexa-card.js"
 STATIC_CARD_PATH = f"{URL_BASE}/{CARD_FILENAME}"
 PANEL_FILENAME = "piscinexa-panel.js"

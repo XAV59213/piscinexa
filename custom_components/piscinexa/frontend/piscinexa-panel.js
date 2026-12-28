@@ -140,10 +140,27 @@
     const unit = (st.attributes && st.attributes.unit_of_measurement) || "";
     return { text: String(st.state), unit, raw: String(st.state) };
   }
-  function isAlert(text) {
-    const value = String(text || "").toLowerCase();
-    if (!value) return false;
-    return !["baignade autorisée", "swimming allowed"].some((token) => value.includes(token));
+  function num(hass, entityId) {
+    const value = Number(display(hass, entityId).raw);
+    return Number.isFinite(value) ? value : null;
+  }
+  function overviewStatus(hass, ents) {
+    const issues = [];
+    const temp = num(hass, ents.temperature);
+    const ph = num(hass, ents.ph);
+    const chlorine = num(hass, ents.chlorine);
+    const fr = langOf(hass) === "fr";
+    if (temp === null) issues.push(fr ? "Température indisponible" : "Temperature unavailable");
+    else if (temp < 22) issues.push(fr ? "Température trop froide" : "Water too cold");
+    else if (temp > 28) issues.push(fr ? "Température trop chaude" : "Water too hot");
+    if (chlorine === null) issues.push(fr ? "Chlore indisponible" : "Chlorine unavailable");
+    else if (chlorine < 1) issues.push(fr ? "Chlore trop bas" : "Chlorine too low");
+    else if (chlorine > 3) issues.push(fr ? "Chlore trop élevé" : "Chlorine too high");
+    if (ph === null) issues.push(fr ? "pH indisponible" : "pH unavailable");
+    else if (ph < 7.2) issues.push(fr ? "pH trop bas" : "pH too low");
+    else if (ph > 7.6) issues.push(fr ? "pH trop élevé" : "pH too high");
+    if (!issues.length) return { text: fr ? "Baignade autorisée" : "Swimming allowed", alert: false };
+    return { text: issues.join(", "), alert: true };
   }
   function poolsFromRegistry(hass) {
     const entities = (hass && hass.entities) || {};
@@ -375,8 +392,8 @@
         return;
       }
       const ents = pool.entities || {};
-      const status = display(hass, ents.pool_state);
-      const alert = isAlert(status.raw);
+      const status = overviewStatus(hass, ents);
+      const alert = status.alert;
       const renderKey = JSON.stringify([
         title, pool.entry_id, this._narrow, langOf(hass), this._error, this._busy,
         this._pools.map((item) => item.entry_id),
@@ -415,6 +432,7 @@
             </div>
             <div class="card">
               <h2>${esc(t(hass, "alerts"))}</h2>
+              ${this._row(t(hass, "status"), ents.pool_state)}
               ${this._row(t(hass, "phState"), ents.ph_state)}
               ${this._row(t(hass, "chlorineState"), ents.chlorine_state)}
               ${this._row(t(hass, "tempState"), ents.temperature_state)}
