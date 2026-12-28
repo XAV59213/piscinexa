@@ -9,7 +9,9 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
 
+from .frontend import JSModuleRegistration, async_sync_panel
 from .services import async_setup_services
+from .websocket_api import async_register_websocket_api
 
 DOMAIN = "piscinexa"
 VERSION = "1.0.0"
@@ -26,6 +28,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Configure l'intégration Piscinexa."""
     hass.data.setdefault(DOMAIN, {})
     async_setup_services(hass)
+    async_register_websocket_api(hass)
 
     # Charger les textes de l'intégration (messages, noms des capteurs, choix du
     # flux de configuration) depuis messages/<langue>.json. Les fichiers de
@@ -178,7 +181,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     try:
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-        return True
     except Exception as e:
         _LOGGER.error(
             hass.data[DOMAIN]["translations"].get(
@@ -189,10 +191,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         return False
 
+    try:
+        if not hass.data[DOMAIN].get("_frontend_registered"):
+            await JSModuleRegistration(hass).async_register()
+            hass.data[DOMAIN]["_frontend_registered"] = True
+        # including_entry : l'entrée en cours de setup n'est pas encore dans
+        # async_loaded_entries, sinon le panneau serait retiré au démarrage.
+        await async_sync_panel(hass, including_entry=entry)
+    except Exception:  # noqa: BLE001
+        _LOGGER.exception("Frontend Piscinexa indisponible (entités inchangées)")
+    return True
+
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Décharge une entrée Piscinexa."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         hass.data[DOMAIN].pop(entry.entry_id, None)
+        await async_sync_panel(hass, excluding_entry_id=entry.entry_id)
     return unload_ok

@@ -17,7 +17,7 @@
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=piscinexa)
 
 
-# Intégration Piscinexa pour Home Assistant (version 1.0.22) 💧
+# Intégration Piscinexa pour Home Assistant (version 1.1.0) 💧
 Ce composant personnalisé Home Assistant vous permet de gérer la qualité de l’eau de votre piscine (pH, chlore, température, volume) ainsi que la filtration, les recommandations de traitement, et d'ajouter des automatisations personnalisées.
 ## Langues supportées 🌍
 L'intégration Piscinexa prend en charge plusieurs langues : français et anglais. Les chaînes visibles dans l'interface utilisateur sont traduites en fonction de la langue configurée dans Home Assistant.
@@ -32,7 +32,20 @@ Shortcut:
 
 - Copiez le dossier custom_components/piscinexa dans le répertoire config/custom_components/ de votre Home Assistant.- Redémarrez Home Assistant.- Allez dans **Paramètres → Appareils & services → Ajouter une intégration**.- Recherchez **Piscinexa**, suivez les étapes de configuration.- Configurez les dimensions, le pH/chlore actuels et cibles.
 ## Fonctionnalités 🧪
-- Calcul du volume d’eau- Temps de filtration recommandé- Quantité de pH et chlore à ajouter- Capteur de log intégré (sensor.piscinexa_log)- Entrées numériques ajustables via l’UI- Services personnalisés :  - piscinexa.test_calcul  - piscinexa.reset_valeurs- Boutons intégrés à l’interface- Tableau de bord YAML prêt à l’emploi
+- Calcul du volume d’eau- Temps de filtration recommandé- Quantité de pH et chlore à ajouter- Capteur de log intégré (sensor.piscinexa_log)- Entrées numériques ajustables via l’UI- Services personnalisés :  - piscinexa.test_calcul  - piscinexa.reset_valeurs- Boutons intégrés à l’interface- Tableau de bord YAML prêt à l’emploi- Panneau latéral **Piscinexa** et carte Lovelace `custom:piscinexa-card`, enregistrés automatiquement
+## Panneau latéral 🏊
+Dès qu’une piscine Piscinexa est chargée, une entrée **Piscinexa** (icône piscine) apparaît dans le menu de gauche de Home Assistant. Elle ouvre le tableau de bord : température, volume, pH et chlore (valeurs actuelles et cibles), conseils de dosage pH+/pH-/chlore, filtration, type de piscine, alertes d’état, et les actions `test_calcul`, `reset_valeurs` et `apply_treatment`. S’il y a plusieurs piscines, un sélecteur permet de passer de l’une à l’autre. Le panneau disparaît quand la dernière entrée Piscinexa est déchargée. Aucune ressource JavaScript n’est à ajouter à la main.
+## Carte Lovelace 🃏
+La carte `custom:piscinexa-card` est servie et enregistrée par l’intégration (ressource module `/piscinexa/piscinexa-card.js`). Elle apparaît dans le sélecteur de cartes. L’éditeur visuel permet de choisir le titre, la piscine (entrée de configuration) et d’afficher ou masquer les boutons d’action. Les entités sont découvertes via le registre, sans `entity_id` personnel.
+
+Exemple YAML :
+
+```yaml
+type: custom:piscinexa-card
+title: Piscine
+# entry_id: abc123  # facultatif ; utile s’il y a plusieurs piscines
+show_actions: true
+```
 ## Mise à jour 🔄
 Si vous installez manuellement, remplacez simplement le dossier custom_components/piscinexa par la nouvelle version, puis redémarrez Home Assistant.
 ## Exemple de tableau de bord 📊
