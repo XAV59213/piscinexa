@@ -415,7 +415,6 @@ class PiscinexaCard extends HTMLElement {
         ${this._row(t(hass, "filtration"), ents.filtration_recommended)}
         ${this._row(t(hass, "filtrationDone"), ents.filtration_done)}
         ${this._row(t(hass, "poolType"), ents.pool_type)}
-        ${this._row(t(hass, "status"), ents.pool_state)}
         ${this._row(t(hass, "phState"), ents.ph_state)}
         ${this._row(t(hass, "chlorineState"), ents.chlorine_state)}
         ${this._row(t(hass, "tempState"), ents.temperature_state)}
