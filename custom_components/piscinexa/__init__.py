@@ -39,7 +39,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             with open(file_path, encoding="utf-8") as handle:
                 return json.load(handle)
 
-        translations = await hass.loop.run_in_executor(None, read_file, translation_file)
+        translations = await hass.async_add_executor_job(read_file, translation_file)
         hass.data[DOMAIN]["translations"] = translations
     except Exception as err:  # noqa: BLE001
         _LOGGER.error("Échec du chargement des traductions depuis %s: %s", translation_file, err)

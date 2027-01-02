@@ -14,7 +14,6 @@ try:
 except Exception:  # noqa: BLE001
     pass
 
-pytest_plugins = "pytest_homeassistant_custom_component"
 
 
 @pytest.fixture(autouse=True)

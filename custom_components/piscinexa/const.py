@@ -3,7 +3,7 @@
 DOMAIN = "piscinexa"
 
 # Version de l'intégration
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 
 # Frontend : cartes Lovelace et panneau latéral
 # Distinct du chemin du panneau (/piscinexa) : un chemin statique identique

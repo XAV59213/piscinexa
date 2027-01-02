@@ -73,7 +73,7 @@ async def test_user_flow_manual(hass: HomeAssistant) -> None:
 
 async def test_duplicate_name(hass: HomeAssistant) -> None:
     """Un nom déjà utilisé est refusé."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     MockConfigEntry(domain=DOMAIN, data={"name": "jardin"}, title="Piscinexa jardin").add_to_hass(hass)
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})

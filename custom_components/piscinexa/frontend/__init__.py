@@ -16,6 +16,7 @@ from homeassistant.components.http import HomeAssistantView, StaticPathConfig
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers.event import async_call_later
+from homeassistant.helpers.http import KEY_HASS
 
 from ..const import (
     CARD_FILENAME,
@@ -61,7 +62,7 @@ class PiscinexaCardView(HomeAssistantView):
 
     async def get(self, request: web.Request) -> web.Response:
         path = Path(__file__).parent / CARD_FILENAME
-        body = await request.app["hass"].async_add_executor_job(path.read_text, "utf-8")
+        body = await request.app[KEY_HASS].async_add_executor_job(path.read_text, "utf-8")
         return web.Response(
             text=body,
             content_type="text/javascript",

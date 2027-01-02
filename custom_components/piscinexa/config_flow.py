@@ -1,10 +1,10 @@
 """Flux de configuration pour Piscinexa."""
 import logging
 from typing import Any, Dict, Optional
-import voluptuous as vol
+import probatio as vol
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.data_entry_flow import FlowResult
+from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import CONF_NAME
 from homeassistant.helpers import selector
 from .const import (
@@ -57,7 +57,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._data: Dict[str, Any] = {}
         self._errors: Dict[str, str] = {}
 
-    async def async_step_user(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_user(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape initiale."""
         self._errors = {}
         if user_input is not None:
@@ -89,7 +89,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_dimensions(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_dimensions(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape des dimensions."""
         self._errors = {}
         if user_input is not None:
@@ -128,7 +128,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_ph_config(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_ph_config(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape de configuration du pH."""
         self._errors = {}
         if user_input is not None:
@@ -152,7 +152,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_ph_manual(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_ph_manual(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer la saisie manuelle du pH."""
         self._errors = {}
         if user_input is not None:
@@ -174,7 +174,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_ph_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_ph_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer la sélection d'un capteur pH."""
         self._errors = {}
         if user_input is not None:
@@ -198,7 +198,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_confirm_ph_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_confirm_ph_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Confirmer l'absence de capteur pH."""
         self._errors = {}
         if user_input is not None:
@@ -221,7 +221,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_chlore_config(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_chlore_config(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape de configuration du chlore."""
         self._errors = {}
         if user_input is not None:
@@ -245,7 +245,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_chlore_manual(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_chlore_manual(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer la saisie manuelle du chlore."""
         self._errors = {}
         if user_input is not None:
@@ -267,7 +267,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_chlore_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_chlore_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer la sélection d'un capteur chlore."""
         self._errors = {}
         if user_input is not None:
@@ -291,7 +291,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_confirm_chlore_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_confirm_chlore_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Confirmer l'absence de capteur chlore."""
         self._errors = {}
         if user_input is not None:
@@ -314,7 +314,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_temperature_config(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_temperature_config(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape de configuration de la température."""
         self._errors = {}
         if user_input is not None:
@@ -338,7 +338,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_temperature_manual(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_temperature_manual(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer la saisie manuelle de la température."""
         self._errors = {}
         if user_input is not None:
@@ -356,7 +356,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_temperature_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_temperature_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer la sélection d'un capteur température."""
         self._errors = {}
         if user_input is not None:
@@ -376,7 +376,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_confirm_temperature_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_confirm_temperature_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Confirmer l'absence de capteur température."""
         self._errors = {}
         if user_input is not None:
@@ -399,7 +399,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_power_config(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_power_config(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape de configuration du capteur de puissance."""
         self._errors = {}
         if user_input is not None:
@@ -423,7 +423,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_power_manual(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_power_manual(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'absence de capteur de puissance."""
         self._errors = {}
         if user_input is not None:
@@ -435,7 +435,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_power_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_power_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer la sélection d'un capteur de puissance."""
         self._errors = {}
         if user_input is not None:
@@ -455,7 +455,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_confirm_power_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_confirm_power_sensor(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Confirmer l'absence de capteur de puissance."""
         self._errors = {}
         if user_input is not None:
@@ -478,7 +478,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_treatment_config(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_treatment_config(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape de configuration des types de traitements."""
         self._errors = {}
         if user_input is not None:
@@ -506,7 +506,7 @@ class PiscinexaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=self._errors,
         )
 
-    async def async_step_summary(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_summary(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Afficher un récapitulatif de la configuration."""
         if user_input is not None:
             return self.async_create_entry(
@@ -565,7 +565,7 @@ class PiscinexaOptionsFlow(config_entries.OptionsFlow):
         self._data: Dict[str, Any] = dict(config_entry.data)
         self._errors: Dict[str, str] = {}
 
-    async def async_step_init(self, user_input: Optional[Dict[str, Any]] = None) -> FlowResult:
+    async def async_step_init(self, user_input: Optional[Dict[str, Any]] = None) -> ConfigFlowResult:
         """Gérer l'étape des options."""
         self._errors = {}
         if user_input is not None:

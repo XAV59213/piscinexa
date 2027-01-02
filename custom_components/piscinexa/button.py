@@ -1,7 +1,7 @@
 import logging
 from homeassistant.components.button import ButtonEntity
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .entity import piscinexa_device_info
@@ -63,6 +63,11 @@ class PiscinexaButton(ButtonEntity):
             f"{self._attr_name} (clé de traduction : {translation_key})"
         )
         self.async_write_ha_state()
+
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Le renommage ne change pas les abonnements, liés aux capteurs externes."""
+        super().async_entity_id_changed(old_entity_id)
 
     async def async_press(self):
         """Gère l'action de pression du bouton."""

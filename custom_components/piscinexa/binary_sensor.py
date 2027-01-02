@@ -141,6 +141,11 @@ class PiscinexaFiltrationProblemSensor(PiscinexaProblemSensor):
         )
 
     @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Le renommage ne change pas les abonnements, liés aux capteurs externes."""
+        super().async_entity_id_changed(old_entity_id)
+
+    @callback
     def _handle_time(self, _now) -> None:
         self.async_write_ha_state()
 
