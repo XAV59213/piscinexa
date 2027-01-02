@@ -4,7 +4,7 @@ from __future__ import annotations
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory, UnitOfTemperature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
@@ -163,6 +163,11 @@ class PiscinexaMeasurementNumber(PiscinexaNumberBase):
             current = self.runtime.get(self._key)
             if current is None:
                 await self.runtime.async_set(self._key, restored)
+
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Le renommage ne change pas les abonnements, liés aux capteurs externes."""
+        super().async_entity_id_changed(old_entity_id)
 
     async def async_set_native_value(self, value: float) -> None:
         await self.runtime.async_set(self._key, round(float(value), 1))

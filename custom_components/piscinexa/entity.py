@@ -6,7 +6,8 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.entity import DeviceInfo, Entity
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.event import async_track_state_change_event
 
 from .const import DOMAIN, VERSION
@@ -97,6 +98,11 @@ class PiscinexaEntity(Entity):
             self.async_on_remove(async_track_state_change_event(self.hass, entity_ids, action))
         self._unsub_runtime = self.runtime.async_add_listener(self._handle_runtime_update)
         self.async_on_remove(self._unsub_runtime)
+
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Le renommage ne change pas les abonnements, liés aux capteurs externes."""
+        super().async_entity_id_changed(old_entity_id)
 
     @callback
     def _handle_runtime_update(self) -> None:

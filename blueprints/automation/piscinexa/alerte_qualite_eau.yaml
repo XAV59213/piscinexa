@@ -13,15 +13,15 @@ blueprint:
       selector:
         target: {}
 
-trigger:
-  - platform: state
+triggers:
+  - trigger: state
     entity_id: !input piscine_global_sensor
     to: "alerte"
 
-condition: []
+conditions: []
 
-action:
-  - service: notify.notify
+actions:
+  - action: notify.notify
     target: !input notification_target
     data:
       message: >

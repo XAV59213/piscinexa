@@ -54,6 +54,7 @@ class PiscinexaRuntime:
         self.entry = entry
         self._store = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}")
         self._listeners: list[Callable[[], None]] = []
+        self._notify_scheduled = False
         self.data: dict[str, Any] = {
             "ph_current": safe_float(entry_value(entry, "ph_current", DEFAULT_PH_CURRENT), DEFAULT_PH_CURRENT),
             "chlore_current": safe_float(
@@ -113,6 +114,18 @@ class PiscinexaRuntime:
     def async_notify(self) -> None:
         for listener in list(self._listeners):
             listener()
+
+    @callback
+    def async_schedule_notify(self) -> None:
+        """Notifie après la lecture d'un capteur, sans réécrire son état de façon récursive."""
+        if not self._notify_scheduled:
+            self._notify_scheduled = True
+            self.hass.loop.call_soon(self._async_deferred_notify)
+
+    @callback
+    def _async_deferred_notify(self) -> None:
+        self._notify_scheduled = False
+        self.async_notify()
 
     async def async_save(self) -> None:
         await self._store.async_save({key: self.data.get(key) for key in PERSIST_KEYS})

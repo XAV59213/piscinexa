@@ -1,3 +1,22 @@
+### [1.2.1] - 2027-01-02
+
+#### Changed
+- Home Assistant minimum requis : **2026.12.2** (au lieu de 2025.4.0), comme Jour Férié, en raison de la faille de sécurité orjson. Le badge du README est aligné.
+- Migration des schémas de validation de `voluptuous` vers `probatio` (`config_flow.py`, `services.py`, `websocket_api.py`).
+- Types importés depuis leurs modules d’origine : `DeviceInfo` depuis `homeassistant.helpers.device_registry`, et `ConfigFlowResult` pour les flux de configuration.
+- Vue HTTP de la carte : utilisation de `KEY_HASS` au lieu de l’ancienne clé `request.app["hass"]`.
+- Chargement des traductions via `hass.async_add_executor_job`.
+- Renommage des entités sur place grâce à `async_entity_id_changed`, avant la suppression de l’ancien fonctionnement en Home Assistant 2027.11.
+- Blueprints et exemple de tableau de bord YAML : syntaxe actuelle `triggers` / `trigger`, `actions` / `action` et `perform-action`.
+- Tests exécutés avec le paquet officiel `pytest-homeassistant` sur Home Assistant 2026.12.2.
+- Version **1.2.1** : `manifest.json`, README et CHANGELOG alignés.
+
+#### Fixed
+- Correction d’une récursion lors de la lecture des capteurs de température, de pH et de chlore, relevée dans les journaux de Home Assistant 2027.1.0b0. Elle pouvait empêcher l’ajout du capteur de température. Les autres entités sont maintenant notifiées après la lecture, uniquement lorsque la mesure change.
+
+#### Notes
+- Les `unique_id` et les `entity_id` existants sont inchangés.
+
 ### [1.2.0] - 2026-12-28
 
 #### Added

@@ -38,16 +38,16 @@ blueprint:
       selector:
         text:
 
-trigger:
-  - platform: state
+triggers:
+  - trigger: state
     entity_id: !input probleme_entity
     to: "on"
     for: !input delai
 
-condition: []
+conditions: []
 
-action:
-  - service: !input notify_service
+actions:
+  - action: !input notify_service
     data:
       title: !input titre
       message: !input message

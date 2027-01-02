@@ -168,9 +168,9 @@ sections:
                 name: Tester les calculs
                 icon: mdi:calculator
                 tap_action:
-                  action: call-service
-                  service: piscinexa.test_calcul
-                  service_data:
+                  action: perform-action
+                  perform_action: piscinexa.test_calcul
+                  data:
                     name: piscine
               - show_name: true
                 show_icon: true
@@ -179,9 +179,9 @@ sections:
                 name: Réinitialiser les valeurs
                 icon: mdi:refresh
                 tap_action:
-                  action: call-service
-                  service: piscinexa.reset_valeurs
-                  service_data:
+                  action: perform-action
+                  perform_action: piscinexa.reset_valeurs
+                  data:
                     name: piscine
           - type: history-graph
             title: 📆 Calendrier Pompage

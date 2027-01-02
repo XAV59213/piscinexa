@@ -238,6 +238,11 @@ class PiscinexaTempsFiltrationEffectueSensor(PiscinexaSensor, RestoreEntity):
                     pass
 
     @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Le renommage ne change pas les abonnements, liés aux capteurs externes."""
+        super().async_entity_id_changed(old_entity_id)
+
+    @callback
     def _async_update_from_power_sensor(self, _event) -> None:
         sensor_id = self.runtime.config("power_sensor_entity_id")
         state = self._hass.states.get(sensor_id) if sensor_id else None
@@ -335,9 +340,11 @@ class PiscinexaTemperatureSensor(PiscinexaSensor):
     def native_value(self):
         external = self._read_external()
         if external is not None:
+            changed = self.runtime.data.get("temperature") != external
             self.runtime.data["temperature"] = external
             self._hass.data[DOMAIN][self._entry.entry_id]["temperature"] = external
-            self.runtime.async_notify()
+            if changed:
+                self.runtime.async_schedule_notify()
             self._log_state_change(external)
             return external
         value = round(safe_float(self.runtime.get("temperature"), DEFAULT_TEMPERATURE), 1)
@@ -391,9 +398,11 @@ class PiscinexaPhSensor(PiscinexaSensor):
             if value is None:
                 return None
             value = round(value, 1)
+            changed = self.runtime.data.get("ph_current") != value
             self.runtime.data["ph_current"] = value
             self._hass.data[DOMAIN][self._entry.entry_id]["ph_current"] = value
-            self.runtime.async_notify()
+            if changed:
+                self.runtime.async_schedule_notify()
             self._sync_input(value)
             self._log_state_change(value)
             return value
@@ -404,7 +413,7 @@ class PiscinexaPhSensor(PiscinexaSensor):
                 if value != self.runtime.get("ph_current"):
                     self.runtime.data["ph_current"] = value
                     self.hass.async_create_task(self.runtime.async_save())
-                    self.runtime.async_notify()
+                    self.runtime.async_schedule_notify()
                 self._hass.data[DOMAIN][self._entry.entry_id]["ph_current"] = value
                 self._log_state_change(value)
                 return value
@@ -601,9 +610,11 @@ class PiscinexaChloreSensor(PiscinexaSensor):
             if value is None:
                 return None
             value = round(value, 1)
+            changed = self.runtime.data.get("chlore_current") != value
             self.runtime.data["chlore_current"] = value
             self._hass.data[DOMAIN][self._entry.entry_id]["chlore_current"] = value
-            self.runtime.async_notify()
+            if changed:
+                self.runtime.async_schedule_notify()
             self._sync_input(value)
             self._log_state_change(value)
             return value
@@ -614,7 +625,7 @@ class PiscinexaChloreSensor(PiscinexaSensor):
                 if value != self.runtime.get("chlore_current"):
                     self.runtime.data["chlore_current"] = value
                     self.hass.async_create_task(self.runtime.async_save())
-                    self.runtime.async_notify()
+                    self.runtime.async_schedule_notify()
                 self._hass.data[DOMAIN][self._entry.entry_id]["chlore_current"] = value
                 self._log_state_change(value)
                 return value
@@ -800,6 +811,11 @@ class PiscinexaEnergySensor(PiscinexaSensor, RestoreEntity):
                 return
             if restored > float(self.runtime.get("energy_kwh", 0.0)):
                 await self.runtime.async_set("energy_kwh", restored, persist=True, notify=False)
+
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Le renommage ne change pas les abonnements, liés aux capteurs externes."""
+        super().async_entity_id_changed(old_entity_id)
 
     @property
     def native_value(self):
